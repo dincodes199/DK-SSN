@@ -21,3 +21,6 @@ an efficient and interpretable alternative to heavy data-driven
 models, supporting both known and estimated noise levels.
 
 # The DK-SNN Denoiser
+<p align="center">
+  <img src="figs/dkssn_arch.png" width="500"/>
+</p>
