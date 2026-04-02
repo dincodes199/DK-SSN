@@ -32,7 +32,7 @@ def main():
     net = newton()
     device_ids = [0]
     model = nn.DataParallel(net, device_ids=device_ids).cuda()
-    model.load_state_dict(torch.load(os.path.join(opt.logdir, 'DNDB_46epoch.pth')), strict=True)
+    model.load_state_dict(torch.load(os.path.join(opt.logdir, 'epoch.pth')), strict=True)
     #model.load_state_dict(torch.load('DNDB_33epoch.pth'), strict=False)
     model.eval()
     # load data info
