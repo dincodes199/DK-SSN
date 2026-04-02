@@ -22,5 +22,5 @@ models, supporting both known and estimated noise levels.
 
 # The DK-SNN Denoiser
 <p align="center">
-  <img src="figs/net.jpg" width="500"/>
+  <img src="figs/NET.jpg" width="500"/>
 </p>
