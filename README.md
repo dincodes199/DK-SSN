@@ -24,3 +24,8 @@ models, supporting both known and estimated noise levels.
 <p align="center">
   <img src="figs/NET.jpg" width="500"/>
 </p>
+
+# Results
+<p align="center">
+  <img src="figs/psnr.png" width="500"/>
+</p>
