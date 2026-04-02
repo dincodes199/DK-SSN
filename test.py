@@ -6,7 +6,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 from torch.autograd import Variable
-from DK-SSNet import  newton
+from model import  newton
 
 from utils import *
 import torchvision.utils as utils
