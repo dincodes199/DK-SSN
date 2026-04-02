@@ -18,7 +18,7 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "1"
 
 parser = argparse.ArgumentParser(description="DnCNN_Test")
 parser.add_argument("--num_of_layers", type=int, default=20, help="Number of total layers")
-parser.add_argument("--logdir", type=str, default="model_zoo", help='path of log files')
+parser.add_argument("--logdir", type=str, default="Model_zoo", help='path of log files')
 parser.add_argument("--test_data", type=str, default='Set68', help='test on Set12 or Set68')
 parser.add_argument("--test_noiseL", type=float, default=25, help='noise level used on test set')
 opt = parser.parse_args()
