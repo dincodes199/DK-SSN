@@ -6,9 +6,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 from torch.autograd import Variable
-
-#from utils1.DeepSN_Net_non_blind_latest_no_downsample_32_new1_s as newton
-from utils1.DK-SSNet import  newton
+from DK-SSNet import  newton
 
 from utils import *
 import torchvision.utils as utils
@@ -19,7 +17,7 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "1"
 parser = argparse.ArgumentParser(description="DK_SSN_Test")
 parser.add_argument("--logdir", type=str, default="Model-zoo/NL_15", help='path of log files')
 parser.add_argument("--test_data", type=str, default='Set68', help='test on Set12 or Set68')
-parser.add_argument("--test_noiseL", type=float, default=25, help='noise level used on test set')
+parser.add_argument("--test_noiseL", type=float, default=15, help='noise level used on test set')
 opt = parser.parse_args()
 
 def normalize(data):
