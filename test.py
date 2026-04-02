@@ -16,8 +16,7 @@ import csv
 os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
 os.environ["CUDA_VISIBLE_DEVICES"] = "1"
 
-parser = argparse.ArgumentParser(description="DnCNN_Test")
-parser.add_argument("--num_of_layers", type=int, default=20, help="Number of total layers")
+parser = argparse.ArgumentParser(description="DK_SSN_Test")
 parser.add_argument("--logdir", type=str, default="Model-zoo/NL_15", help='path of log files')
 parser.add_argument("--test_data", type=str, default='Set68', help='test on Set12 or Set68')
 parser.add_argument("--test_noiseL", type=float, default=25, help='noise level used on test set')
@@ -33,7 +32,6 @@ def main():
     device_ids = [0]
     model = nn.DataParallel(net, device_ids=device_ids).cuda()
     model.load_state_dict(torch.load(os.path.join(opt.logdir, 'epoch.pth')), strict=True)
-    #model.load_state_dict(torch.load('DNDB_33epoch.pth'), strict=False)
     model.eval()
     # load data info
     print('Loading data info ...\n')
@@ -42,7 +40,7 @@ def main():
     files_source.sort()
     
     # Create CSV file
-    csv_file_path = os.path.join('test_images_32_filters_sig2_init0', f'psnr_values_sigma_{opt.test_noiseL}_{opt.test_data}.csv')
+    csv_file_path = os.path.join('test_images', f'psnr_values_sigma_{opt.test_noiseL}_{opt.test_data}.csv')
     with open(csv_file_path, mode='w') as csv_file:
         fieldnames = ['Image Name', 'PSNR']
         writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
@@ -67,8 +65,6 @@ def main():
             #print("INoisy",INoisy)
             #print("ISource",ISource)
             with torch.no_grad(): # this can save much memory
-                #_,Out = torch.clamp(model(INoisy,sigma_val), 0., 1.)
-                #_,Out = model(INoisy,sigma_val)
                 Out = model(INoisy,sigma_val)
             #print("Out",Out)
             Out = torch.clamp(Out, 0., 255.)
@@ -85,7 +81,7 @@ def main():
             reconstructed_image_title = 'Reconstructed Image'
             # Construct the file name with sigma value
             file_name = os.path.basename(f).split('.')[0] + f'_sigma_{opt.test_noiseL}_data_{opt.test_data}.png'
-            file_path = os.path.join('test_images_32_filters_sig2_init0', file_name)
+            file_path = os.path.join('test_images', file_name)
             #titles = [[original_image_title], [noisy_image_title], [reconstructed_image_title]]
             utils.save_image(torch.cat((ISource, INoisy, Out), dim=0),
                             file_path,
