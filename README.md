@@ -27,5 +27,5 @@ models, supporting both known and estimated noise levels.
 
 # Results
 <p align="center">
-  <img src="figs/psnr.png" width="500"/>
+  <img src="figs/psnr.png" width="300"/>
 </p>
