@@ -1,16 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Wed Oct 29 18:44:33 2025
-
-@author: Student
-"""
-
-# -*- coding: utf-8 -*-
-"""
-Created on Wed Oct 29 18:33:13 2025
-
-@author: Student
-"""
 
 # utils/DeepSN_Net_non_blind_stable.py
 import torch
@@ -214,7 +201,7 @@ class Image_update(nn.Module):
         self.basic_block4 = Basic_block(in_channel, ratio_spatial, ratio_freq)
 
         # log step sizes ? exp() to keep positive
-        self.eta_raw = nn.Parameter(torch.full([self.repeat], -4.0))  # exp(-4)˜1.8e-2
+        self.eta_raw = nn.Parameter(torch.full([self.repeat], -4.0))  # exp(-4)Ëœ1.8e-2
 
         # damping for inv_var
         self.lambda0 = 1.0
@@ -282,7 +269,7 @@ class Multiplier_update(nn.Module):
 
 
 # -------------------------------------------------
-# Top-level non-blind network (40×40 everywhere)
+# Top-level non-blind network (40Ã—40 everywhere)
 # -------------------------------------------------
 class newton(nn.Module):
     def __init__(self,
@@ -306,7 +293,7 @@ class newton(nn.Module):
         # Keep parameter budget similar to r=4: width = const * C * r * r
         self.in_channel = const * in_channel_origin * downsampling_ratio * downsampling_ratio  # C * 16 by default
 
-       # ---- Gentle channel lift/squeeze @ 40×40 (no spatial shrink) ----
+       # ---- Gentle channel lift/squeeze @ 40Ã—40 (no spatial shrink) ----
         # self.down_scale = nn.Sequential(
         #     nn.Conv2d(self.in_channel_origin, self.in_channel, kernel_size=1, bias=False),
         #     nn.GroupNorm(num_groups=_pick_gn_groups(self.in_channel), num_channels=self.in_channel),
@@ -414,7 +401,7 @@ class newton(nn.Module):
             x, dz, mid, p, q, inv_var=inv_var, nonblind=self.nonblind_denoise
         )
 
-        # Back to image space + skip conn (still 40×40)
+        # Back to image space + skip conn (still 40Ã—40)
         x = self.up_scale(x) + z
         return x
 
