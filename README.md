@@ -19,4 +19,5 @@ competitive with larger models such as DRUNet. The results
 demonstrate that an SSN with explicit noise statistics provides
 an efficient and interpretable alternative to heavy data-driven
 models, supporting both known and estimated noise levels.
- 
+
+# The DK-SNN Denoiser
