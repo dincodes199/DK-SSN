@@ -1,2 +1,2 @@
 # DK-SSN
-DK-SSN for dImage Denoising 
+DK-SSN for Image Denoising 
