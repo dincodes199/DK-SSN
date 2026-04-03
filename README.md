@@ -20,7 +20,7 @@ demonstrate that an SSN with explicit noise statistics provides
 an efficient and interpretable alternative to heavy data-driven
 models, supporting both known and estimated noise levels.
 
-# The DK-SNN Denoiser
+# DK-SNN Denoiser
 <p align="center">
   <img src="figs/NET.jpg" width="500"/>
 </p>
