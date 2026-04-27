@@ -1,4 +1,5 @@
 # DK-SSN: Data-Curvature Driven K-Stage Semi-Smooth Newton Unrolling for Image Denoising
+[paper IEEE](https://ieeexplore.ieee.org/document/11478992)
 # Abstract
 Image denoising under additive white Gaussian
 noise (AWGN) is a classical inverse problem, in which the noise
