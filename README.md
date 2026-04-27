@@ -31,6 +31,7 @@ models, supporting both known and estimated noise levels.
 </p>
 
 # Citation
+```bibtex
 @INPROCEEDINGS{11478992,
   author={Kumar, Koyyada Dinesh and Phogat, Sourav and Sahoo, Sujit Kumar},
   booktitle={2026 National Conference on Communications (NCC)}, 
@@ -41,3 +42,4 @@ models, supporting both known and estimated noise levels.
   pages={204-208},
   keywords={Feeds;Collaborative filtering;Filtering theory;Filters;Filtering;Protocols;HTTP;Plugs;Connectors;Convolutional neural networks;Image denoising;additive white Gaussian noise (AWGN);semi-smooth Newton;optimization unrolling;noise-level guidance},
   doi={10.1109/NCC68160.2026.11478992}}
+```
